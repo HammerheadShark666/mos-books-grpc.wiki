@@ -6,36 +6,37 @@ The GetBooks gRPC service is designed to retrieve detailed information about a l
 BookGrpc
 
 #### Method
-
-`service BookGrpc {`
-    `rpc GetBooks (ListBookRequest) returns (BooksResponse);`
-`}`
-
+```yaml
+service BookGrpc {
+    rpc GetBooks (ListBookRequest) returns (BooksResponse);
+}
+```
 #### Request
 The client sends a request containing a list of Book IDs to get detailed information about a set of books.
+```yaml
+message BookRequest {
+    string id = 1;
+}
 
-`message BookRequest {`
-    `string id = 1;`
-`}`
-
-`message ListBookRequest {`
-    `repeated BookRequest bookRequests = 1;`
-`}`
-
+message ListBookRequest {
+    repeated BookRequest bookRequests = 1;
+}
+```
 #### Response
 The service responds with information about the requested books.
+```yaml
+message BookResponse {
+    string id = 1;
+    string name = 2;
+    string unitPrice = 3;
+}
 
-`message BookResponse {`
-    `string id = 1;`
-    `string name = 2;`
-    `string unitPrice = 3;`
-`}`
+message NotFoundBookResponse {
+    string id = 1;
+}
 
-`message NotFoundBookResponse {`
-    `string id = 1;`
-`}`
-
-``message BooksResponse {``
-    ``repeated BookResponse bookResponses = 1;``
-    ``repeated NotFoundBookResponse notFoundBookResponses = 2;``
-``}``
+message BooksResponse {
+    repeated BookResponse bookResponses = 1;
+    repeated NotFoundBookResponse notFoundBookResponses = 2;
+}
+```
